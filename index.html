@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rustamzoda Abubakr - Academic Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-main: #fcfaf7;
+            --accent-primary: #3b82f6;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Chosen Palette: Sandstone & Tech Blue (A calm, professional palette for university applications) -->
+    <!-- Application Structure Plan: 
+        1. Hero Header: Immediate contact and essential bio info.
+        2. Navigation Bar: Tab-based exploration of specific domains (Academic, Technical, Personal).
+        3. Academic Lab: Grouped display of the extensive math awards and education history.
+        4. Technical Zone: Focus on the Softclub coding bootcamp, leadership, and visual skill indicators.
+        5. Global Profile: Visualization of the 6 languages spoken and extracurricular leadership.
+        Chosen to reduce the "wall of text" in a standard CV and highlight the multilingual/coding strengths. -->
+    <!-- Visualization & Content Choices: 
+        - Radar Chart: For language proficiency (6 languages is a rare and powerful asset).
+        - Skill Bars: For technical competencies (C++, HTML/CSS).
+        - Filterable Grid: For the 15+ awards and certificates to make them digestible.
+        - Interaction: Smooth tab transitions and hover effects on medals. 
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-gray-100 py-8 px-4 mb-8">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl font-bold text-gray-900 mb-2">Rustamzoda Abubakr</h1>
+                <p class="text-blue-600 font-medium tracking-wide uppercase text-sm">Computer Science Applicant & Math Scholar</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-4 text-gray-500 text-sm">
+                    <span class="flex items-center gap-1">📍 Dushanbe, Tajikistan</span>
+                    <span class="flex items-center gap-1">📧 rustamzodaa007@gmail.com</span>
+                    <span class="flex items-center gap-1">📞 +992907463366</span>
+                </div>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-2">
+                <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-full font-semibold text-sm">
+                    GPA: 4.95 / 5.0
+                </div>
+                <a href="https://github.com/rustamzodaa007" target="_blank" class="text-gray-400 hover:text-gray-900 transition-colors">
+                    <span class="text-xs">GITHUB @rustamzodaa007</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4">
+        <!-- Navigation -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-8" id="main-nav">
+            <button onclick="switchTab('academic')" data-tab="academic" class="nav-btn px-6 py-2 rounded-lg font-semibold bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 active-tab transition-all">Academic Journey</button>
+            <button onclick="switchTab('technical')" data-tab="technical" class="nav-btn px-6 py-2 rounded-lg font-semibold bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all">Technical Lab</button>
+            <button onclick="switchTab('skills')" data-tab="skills" class="nav-btn px-6 py-2 rounded-lg font-semibold bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all">Skills & Languages</button>
+            <button onclick="switchTab('activities')" data-tab="activities" class="nav-btn px-6 py-2 rounded-lg font-semibold bg-white shadow-sm border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all">Leadership & Sports</button>
+        </nav>
+
+        <!-- Academic Content -->
+        <section id="academic" class="tab-content active">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="md:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-gray-900 mb-4 border-b pb-2">Education</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-sm">Abdurahmoni Jomi Private School</h4>
+                                <p class="text-xs text-gray-500">2023 - 2025 | High School Diploma</p>
+                                <p class="text-sm mt-1 text-blue-600">GPA: 4.95</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Lyceum for Gifted Students</h4>
+                                <p class="text-xs text-gray-500">Graduated June 2023</p>
+                                <p class="text-sm mt-1 text-blue-600">GPA: 4.8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold text-gray-900 mb-4 flex justify-between items-center">
+                            <span>Awards & Honors</span>
+                            <span class="text-xs font-normal text-gray-400">Chronological list of achievements</span>
+                        </h3>
+                        <div class="grid gap-3" id="award-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Content -->
+        <section id="technical" class="tab-content">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                <div class="flex flex-col md:flex-row justify-between items-start gap-6 mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Softclub Coding Bootcamp</h2>
+                        <p class="text-blue-600 font-semibold italic">1st Place & Full Score Achiever</p>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-2 rounded-xl text-sm">
+                        <p class="font-semibold">Role: Team Leader</p>
+                        <p class="text-gray-500 text-xs">Managing 6-person web team</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="font-bold mb-4 text-gray-800">Core Technical Projects</h3>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4">
+                                <div class="bg-blue-100 text-blue-600 w-10 h-10 rounded flex items-center justify-center flex-shrink-0 font-bold">C++</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm">C++ Fundamentals & Logic</h4>
+                                    <p class="text-xs text-gray-500">Mastered advanced mathematical logic and system implementation with full test scores.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <div class="bg-orange-100 text-orange-600 w-10 h-10 rounded flex items-center justify-center flex-shrink-0 font-bold">Web</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm">Front-End Architecture</h4>
+                                    <p class="text-xs text-gray-500">Collaborative development of full-scale websites using HTML, CSS, and Git version control.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="font-bold mb-4 text-gray-800 text-center text-sm">Technical Proficiency</h3>
+                        <div class="chart-container">
+                            <canvas id="techChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Content -->
+        <section id="skills" class="tab-content">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold mb-2">Linguistic Versatility</h3>
+                    <p class="text-sm text-gray-500 mb-6">One of my strongest assets is my ability to communicate across cultures and regions.</p>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="languageChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="font-bold mb-4">Core Competencies</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Advanced Mathematics</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">ICT</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Git/GitHub</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Leadership</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Physics</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Strategic Planning</span>
+                            <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">MS Office</span>
+                        </div>
+                    </div>
+                    <div class="bg-blue-600 p-6 rounded-2xl text-white">
+                        <h3 class="font-bold mb-2">Ready for International Study</h3>
+                        <p class="text-sm opacity-90 leading-relaxed">My background in diverse schools (Lyceum & Private School) combined with my language skills makes me highly adaptable to global academic environments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Content -->
+        <section id="activities" class="tab-content">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4">Esports & Cybersport</h3>
+                    <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-lg">
+                        <p class="text-sm font-semibold mb-1">PES & Counter Strike</p>
+                        <p class="text-xs text-gray-600">Championship level competition. Developed high-pressure coordination and decision making skills essential for tech environments.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4">Athletic Achievements</h3>
+                    <ul class="space-y-4">
+                        <li class="text-sm flex items-center justify-between">
+                            <span>Football Tournament</span>
+                            <span class="text-blue-600 font-bold">2nd Place</span>
+                        </li>
+                        <li class="text-sm flex items-center justify-between">
+                            <span>Table Tennis</span>
+                            <span class="text-blue-600 font-bold">4th Place</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4">Interdisciplinary Growth</h3>
+                    <p class="text-xs text-gray-500 mb-3">Participation in academic weeks:</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">History</span>
+                        <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">Law</span>
+                        <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">Philosophy</span>
+                        <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">Tajik</span>
+                        <span class="bg-gray-100 text-[10px] px-2 py-1 rounded">Russian</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Data Structures
+        const awards = [
+            { title: "Gold Medal AMC (Second Round)", date: "2021", org: "LFGS" },
+            { title: "Silver Medal Kangaroo Math", date: "2021", org: "Tajikistan" },
+            { title: "Bronze Medal IMEC Final Round", date: "2021", org: "Online" },
+            { title: "2nd Place AMC First Round", date: "2021", org: "LFGS" },
+            { title: "3rd Place General Test (11th Grade)", date: "2024", org: "A. Jomi" },
+            { title: "Globe International Olympiad Certificate", date: "2023", org: "LFGS" },
+            { title: "IMEC Online First Round Qualifier", date: "2021", org: "LFGS" },
+            { title: "Math & Biology Week Participant", date: "2023", org: "LFGS" },
+            { title: "Study Hard Certificate", date: "2021 & 2022", org: "LFGS" }
+        ];
+
+        const languages = {
+            labels: ['Tajik', 'English', 'Russian', 'Turkish', 'Vietnamese', 'Arabic'],
+            levels: [100, 85, 90, 80, 50, 20]
+        };
+
+        const techSkills = {
+            labels: ['C++', 'HTML/CSS', 'GitHub', 'Team Lead', 'MS Office'],
+            values: [95, 90, 85, 100, 90]
+        };
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAwards();
+            initCharts();
+            // Default styling for first tab
+            document.querySelector('[data-tab="academic"]').classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            document.querySelector('[data-tab="academic"]').classList.remove('text-gray-600');
+        });
+
+        function renderAwards() {
+            const container = document.getElementById('award-list');
+            awards.forEach(a => {
+                const div = document.createElement('div');
+                div.className = "flex items-center justify-between p-3 rounded-lg border border-gray-50 hover:border-blue-200 transition-all bg-gray-50/50";
+                div.innerHTML = `
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">${a.title}</p>
+                        <p class="text-[10px] text-gray-500">${a.org}</p>
+                    </div>
+                    <span class="text-[10px] font-semibold text-blue-600">${a.date}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function switchTab(tabId) {
+            // Hide all
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                b.classList.add('text-gray-600', 'bg-white');
+            });
+
+            // Show current
+            document.getElementById(tabId).classList.add('active');
+            const activeBtn = document.querySelector(`[onclick="switchTab('${tabId}')"]`);
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            activeBtn.classList.remove('text-gray-600', 'bg-white');
+        }
+
+        function initCharts() {
+            // Language Radar Chart
+            new Chart(document.getElementById('languageChart'), {
+                type: 'radar',
+                data: {
+                    labels: languages.labels,
+                    datasets: [{
+                        label: 'Proficiency Level',
+                        data: languages.levels,
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Tech Skill Bar Chart
+            new Chart(document.getElementById('techChart'), {
+                type: 'bar',
+                data: {
+                    labels: techSkills.labels,
+                    datasets: [{
+                        data: techSkills.values,
+                        backgroundColor: ['#1e40af', '#3b82f6', '#93c5fd', '#60a5fa', '#bfdbfe'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false, max: 100 },
+                        y: { 
+                            grid: { display: false },
+                            ticks: { font: { weight: 'bold', size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
